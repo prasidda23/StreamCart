@@ -1,0 +1,24 @@
+# .NET build artifacts
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.vs/
+
+# Rider / VSCode
+.idea/
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# Docker
+*.pid
+*.seed
+docker-compose.override.yml
+
+# Secrets
+*.env
