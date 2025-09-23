@@ -1,6 +1,6 @@
-﻿# OrderStream – Event-Driven Order Processing with Kafka & .NET
+﻿# StreamCart – Event-Driven Order Processing with Kafka & .NET
 
-OrderStream is a real-world event-driven microservices project built with **Apache Kafka (with ZooKeeper)** and **.NET 8**.  
+StreamCart is a real-world event-driven microservices project built with **Apache Kafka (with ZooKeeper)** and **.NET 8**.  
 It simulates an **e-commerce order processing pipeline**, showcasing how distributed systems handle real-time data streams with reliability, scalability, and observability.
 
 ## 🚀 Features
