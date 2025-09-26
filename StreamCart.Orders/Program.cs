@@ -1,17 +1,46 @@
-using StreamCart.Orders.Services;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
+using StreamCart.API.Configuarations;
+using StreamCart.API.GlobalException;
+using StreamCart.Application.Logic;
+using StreamCart.Core.Interfaces.Kafka;
+using StreamCart.Core.Interfaces.Repositories;
+using StreamCart.Infrastructure.Configurations;
+using StreamCart.Infrastructure.Database;
+using StreamCart.Infrastructure.Kafka;
+using StreamCart.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.Configure<KafkaSettings>(builder.Configuration.GetSection("KafkaSettings"));
+
+builder.Services.AddSingleton<IKafkaProducer, KafkaProducer>();
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<CreateOrderLogic>();
+
+
+builder.Services.AddDbContext<StreamCartDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DatabaseSettings")));
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "StreamCart API",
+        Version = "v1",
+        Description = "API for creating and managing orders in StreamCart",
+        Contact = new OpenApiContact
+        {
+            Name = "Prasidda Hegde",
+            Email = "hegdeprasidh6@gmail.com"
+        },
 
-builder.Services.AddSingleton<KafkaProducer>();
-builder.Services.AddHostedService<KafkaConsumer>();
-
+    });
+});
 
 var app = builder.Build();
 
@@ -19,8 +48,14 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "StreamCart API V1");
+        c.RoutePrefix = string.Empty; // Swagger UI at root URL
+    });
 }
+
+app.UseMiddleware<GlobalExceptionMiddleware>();
 
 app.UseHttpsRedirection();
 

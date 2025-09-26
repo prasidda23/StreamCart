@@ -9,7 +9,14 @@
 
   <ItemGroup>
     <PackageReference Include="Confluent.Kafka" Version="2.11.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.9" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\StreamCart.Application\StreamCart.Application.csproj" />
+    <ProjectReference Include="..\StreamCart.Infrastructure\StreamCart.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
