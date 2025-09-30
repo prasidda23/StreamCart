@@ -3,17 +3,19 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StreamCart.API", "StreamCart.Orders\StreamCart.API.csproj", "{F35225E9-2603-4568-BDBE-3E3A0AF4B1F9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StreamCart.Order.API", "StreamCart.Orders\StreamCart.Order.API.csproj", "{F35225E9-2603-4568-BDBE-3E3A0AF4B1F9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StreamCart.Core", "StreamCart.Core\StreamCart.Core.csproj", "{C2E31BA2-B7CF-4366-9AFB-C5B02A987F96}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StreamCart.Core", "StreamCart.Core\StreamCart.Core.csproj", "{C2E31BA2-B7CF-4366-9AFB-C5B02A987F96}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StreamCart.Infrastructure", "StreamCart.Infrastructure\StreamCart.Infrastructure.csproj", "{731F936B-DC75-46D4-8845-E1FC67DF512F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StreamCart.Infrastructure", "StreamCart.Infrastructure\StreamCart.Infrastructure.csproj", "{731F936B-DC75-46D4-8845-E1FC67DF512F}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "StreamCart", "StreamCart", "{6FECD6E7-7246-49EB-8023-398B6F220A57}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{E65B9593-CB57-4BCE-9E6A-7CC5C0E502E7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StreamCart.Application", "StreamCart.Application\StreamCart.Application.csproj", "{C2F194E3-07A2-4EF7-AE5C-FEA6FF3096C6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StreamCart.Application", "StreamCart.Application\StreamCart.Application.csproj", "{C2F194E3-07A2-4EF7-AE5C-FEA6FF3096C6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StreamCart.Inventory.API", "InventoryService.API\StreamCart.Inventory.API.csproj", "{8FDD7CF5-1E6A-410B-9EBE-E8EC78124CB5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -37,6 +39,10 @@ Global
 		{C2F194E3-07A2-4EF7-AE5C-FEA6FF3096C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C2F194E3-07A2-4EF7-AE5C-FEA6FF3096C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C2F194E3-07A2-4EF7-AE5C-FEA6FF3096C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8FDD7CF5-1E6A-410B-9EBE-E8EC78124CB5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8FDD7CF5-1E6A-410B-9EBE-E8EC78124CB5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8FDD7CF5-1E6A-410B-9EBE-E8EC78124CB5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8FDD7CF5-1E6A-410B-9EBE-E8EC78124CB5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -47,6 +53,7 @@ Global
 		{731F936B-DC75-46D4-8845-E1FC67DF512F} = {E65B9593-CB57-4BCE-9E6A-7CC5C0E502E7}
 		{E65B9593-CB57-4BCE-9E6A-7CC5C0E502E7} = {6FECD6E7-7246-49EB-8023-398B6F220A57}
 		{C2F194E3-07A2-4EF7-AE5C-FEA6FF3096C6} = {E65B9593-CB57-4BCE-9E6A-7CC5C0E502E7}
+		{8FDD7CF5-1E6A-410B-9EBE-E8EC78124CB5} = {E65B9593-CB57-4BCE-9E6A-7CC5C0E502E7}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {60FE8B5E-1559-47FB-965D-13CDF1A8A982}

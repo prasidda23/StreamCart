@@ -1,7 +1,7 @@
 ﻿using System.Net;
 using System.Text.Json;
 
-namespace StreamCart.API.GlobalException
+namespace StreamCart.Order.API.GlobalException
 {
     public class GlobalExceptionMiddleware
     {

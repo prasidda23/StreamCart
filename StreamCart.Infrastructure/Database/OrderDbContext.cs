@@ -3,9 +3,9 @@ using StreamCart.Core.Entities;
 
 namespace StreamCart.Infrastructure.Database
 {
-    public class StreamCartDbContext : DbContext
+    public class OrderDbContext : DbContext
     {
-        public StreamCartDbContext(DbContextOptions<StreamCartDbContext> options) : base(options)
+        public OrderDbContext(DbContextOptions<OrderDbContext> options) : base(options)
         {
         }
 

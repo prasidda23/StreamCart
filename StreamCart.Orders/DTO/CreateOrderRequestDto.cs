@@ -1,4 +1,4 @@
-﻿namespace StreamCart.API.DTO
+﻿namespace StreamCart.Order.API.DTO
 {
     public class CreateOrderRequestDTO
     {

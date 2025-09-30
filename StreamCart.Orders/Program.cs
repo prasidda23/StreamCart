@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
-using StreamCart.API.Configuarations;
-using StreamCart.API.GlobalException;
+using StreamCart.Order.API.Configuarations;
+using StreamCart.Order.API.GlobalException;
 using StreamCart.Application.Logic;
 using StreamCart.Core.Interfaces.Kafka;
 using StreamCart.Core.Interfaces.Repositories;
@@ -20,8 +20,8 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<CreateOrderLogic>();
 
 
-builder.Services.AddDbContext<StreamCartDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DatabaseSettings")));
+builder.Services.AddDbContext<OrderDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("OrderDatabase")));
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -30,7 +30,7 @@ builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "StreamCart API",
+        Title = "StreamCart.Order API",
         Version = "v1",
         Description = "API for creating and managing orders in StreamCart",
         Contact = new OpenApiContact

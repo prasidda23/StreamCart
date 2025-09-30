@@ -1,4 +1,4 @@
-﻿namespace StreamCart.API.Configuarations
+﻿namespace StreamCart.Order.API.Configuarations
 {
     public class DatabaseSettings
     {

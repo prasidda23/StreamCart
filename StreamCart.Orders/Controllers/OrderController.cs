@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using StreamCart.API.DTO;
+using StreamCart.Order.API.DTO;
 using StreamCart.Application.Logic;
 using StreamCart.Core.Entities;
 
-namespace StreamCart.API.Controllers
+namespace StreamCart.Order.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]

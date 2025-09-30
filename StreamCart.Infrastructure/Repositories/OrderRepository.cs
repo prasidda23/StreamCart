@@ -8,9 +8,9 @@ namespace StreamCart.Infrastructure.Repositories
 
     public class OrderRepository : IOrderRepository
     {
-        private readonly StreamCartDbContext _dbContext;
+        private readonly OrderDbContext _dbContext;
 
-        public OrderRepository(StreamCartDbContext dbContext)
+        public OrderRepository(OrderDbContext dbContext)
         {
             _dbContext = dbContext;
         }
