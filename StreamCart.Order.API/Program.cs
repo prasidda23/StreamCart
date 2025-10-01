@@ -9,6 +9,8 @@ using StreamCart.Infrastructure.Configurations;
 using StreamCart.Infrastructure.Database;
 using StreamCart.Infrastructure.Kafka;
 using StreamCart.Infrastructure.Repositories;
+using System.Globalization;
+using StreamCart.Infrastructure.Database.DatabaseContextFactory;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,8 +22,14 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<CreateOrderLogic>();
 
 
-builder.Services.AddDbContext<OrderDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("OrderDatabase")));
+Action<DbContextOptionsBuilder> dbContextOptionsBuilder = (options => options.UseSqlServer(builder.Configuration.GetConnectionString("OrderDatabase")));
+
+builder.Services.AddDbContext<OrderDbContext>(dbContextOptionsBuilder);
+
+builder.Services.AddSingleton<DatabaseContextFactory<OrderDbContext>>(sp =>
+    new DatabaseContextFactory<OrderDbContext>(
+        options => new OrderDbContext(options),
+        dbContextOptionsBuilder));
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -41,6 +49,10 @@ builder.Services.AddSwaggerGen(c =>
 
     });
 });
+
+CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("en-US");
+CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("en-US");
+
 
 var app = builder.Build();
 

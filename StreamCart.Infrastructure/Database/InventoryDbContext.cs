@@ -1,10 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using StreamCart.Core.Entities.StreamCart.Core.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace StreamCart.Infrastructure.Database
 {
@@ -22,7 +17,7 @@ namespace StreamCart.Infrastructure.Database
 
             modelBuilder.Entity<InventoryItem>(entity =>
             {
-                entity.HasKey(i => i.);
+                entity.HasKey(i => i.Id);
                 entity.Property(i => i.ProductId).IsRequired();
             });
         }

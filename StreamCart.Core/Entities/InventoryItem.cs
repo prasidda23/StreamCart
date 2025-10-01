@@ -13,6 +13,8 @@ namespace StreamCart.Core.Entities
             public Guid Id { get; set; }
             public string ProductId { get; set; } = string.Empty;
             public int Quantity { get; set; }
+            public DateTime CreatedAt { get; set; }
+            public DateTime UpdatedAt { get; set;}
         }
     }
 

@@ -14,6 +14,7 @@ namespace StreamCart.Core.Entities
         public decimal TotalAmount { get; private set; }
         public List<OrderItem> Items { get; private set; } = new List<OrderItem>();
 
+        protected Order() { }
 
         public Order(string customerId, List<OrderItem> items)
         {

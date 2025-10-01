@@ -1,10 +1,10 @@
-﻿using StreamCart.Application.Events;
-using StreamCart.Core.Entities;
+﻿using StreamCart.Core.Entities;
 using StreamCart.Core.Interfaces.Kafka;
 using StreamCart.Core.Interfaces.Repositories;
 using StreamCart.Infrastructure.Configurations;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
+using StreamCart.Core.Events;
 
 namespace StreamCart.Application.Logic
 {

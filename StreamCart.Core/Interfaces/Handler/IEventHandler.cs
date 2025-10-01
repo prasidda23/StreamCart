@@ -8,6 +8,6 @@ namespace StreamCart.Core.Interfaces.Handler
 {
     public interface IEventHandler<T>
     {
-        Task HandleAsync(T @event);
+        Task HandleAsync(T @event, CancellationToken token);
     }
 }

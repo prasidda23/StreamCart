@@ -28,6 +28,18 @@ namespace StreamCart.Infrastructure.Database
             {
                 entity.HasKey(i => i.ProductId);
             });
+
+            modelBuilder.Entity<Order>(entity =>
+            {
+                entity.Property(o => o.TotalAmount)
+                      .HasPrecision(18, 2); 
+            });
+
+            modelBuilder.Entity<OrderItem>(entity =>
+            {
+                entity.Property(i => i.Price)
+                      .HasPrecision(18, 2); 
+            });
         }
     }
 }

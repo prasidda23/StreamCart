@@ -81,10 +81,11 @@ services:
     environment:
       SA_PASSWORD: "YourStrong@Passw0rd"
       ACCEPT_EULA: "Y"
+      DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: "false"
     ports:
       - "1433:1433"
     volumes:
-      - sql_data:/var/opt/mssql  # Persist data across container restarts
+      - sql_data:/var/opt/mssql
 
 volumes:
   sql_data:

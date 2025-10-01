@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace StreamCart.Application.Core
+namespace StreamCart.Core.Events
 {
     public class OrderCreatedEvent
     {
@@ -13,7 +13,7 @@ namespace StreamCart.Application.Core
         public string CustomerId { get; set; } = string.Empty;
         public decimal TotalAmount { get; set; }
         public DateTime CreatedAt { get; set; }
-        public List<OrderItem> Items { get; private set; } = new List<OrderItem>();
+        public List<OrderItem> Items { get; set; } = new List<OrderItem>();
 
     }
 }

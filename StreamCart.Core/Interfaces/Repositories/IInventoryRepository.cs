@@ -10,6 +10,8 @@ namespace StreamCart.Core.Interfaces.Repositories
     public interface IInventoryRepository
     {
         Task DeductStockAsync(string productId, int quantity);
+        Task AddInventoryAsync(string productId, int quantity);
+        Task<bool> IsInventoryExists(string productId);
     }
 
 }

@@ -16,7 +16,6 @@ namespace StreamCart.Order.API.Controllers
             _createOrderLogic = createOrderLogic;
         }
 
-
         /// <summary>
         /// Creates a new order with the given items
         /// </summary>

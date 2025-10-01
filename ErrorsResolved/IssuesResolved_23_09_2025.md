@@ -2,8 +2,7 @@
 
 ## Issue 1: Kafka Multi-Broker Timeout
 
-**Date:** 2025-09-23
-**Story:** Story 2 – Multi-Broker Kafka + ZooKeeper + Kafka UI
+**Date:** 23/09/2025
 **Environment:** Docker Compose, 3 Kafka brokers, ZooKeeper, Kafka UI
 
 ### Issue Description
